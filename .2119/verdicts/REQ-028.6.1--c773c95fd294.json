@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-028.6.1--c773c95fd294",
+  "requirementId": "REQ-028.6.1",
+  "hash": "c773c95fd294",
+  "verdict": "pass",
+  "summary": "Every discovered 2119 workflow must expose the BUILDING url-recorded obligation with the exact instruction to set the external PR URL.",
+  "timestamp": "2026-12-12T15:20:44.192Z"
+}

@@ -1,0 +1,8 @@
+{
+  "reviewId": "adversarial-review-mutations.1.3--3abce9848b6f",
+  "requirementId": "adversarial-review-mutations.1.3",
+  "hash": "3abce9848b6f",
+  "verdict": "pass",
+  "summary": "The independently checked mutation section rejects delegating selection of even one attempted mutation to the author.",
+  "timestamp": "2026-12-12T15:21:07.670Z"
+}

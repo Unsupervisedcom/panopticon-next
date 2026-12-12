@@ -17,11 +17,11 @@ DUAL_MUTATION_RESPONSIBILITY = (
     "reports whether it was killed or survived, with a survivor treated as an evidence defect."
 )
 SOL_MUTATION_RESPONSIBILITY = (
-    "Two independently dispatched fresh-context Sol reviewer attempts are machine-verified "
-    "against the final diff and posted as evidence-bearing PR comments. The shared model provides "
-    "no cross-model diversity; each reviewer independently chooses every mutation it attempts, "
-    "attempts at least one targeted mutation of a specific claimed property, and reports whether "
-    "it was killed or survived, with a survivor treated as an evidence defect."
+    "Two independently dispatched fresh-context configured reviewer attempts are "
+    "machine-verified against the final diff and posted as evidence-bearing PR comments; "
+    "each reviewer independently chooses every mutation it attempts, attempts at least one "
+    "targeted mutation of a specific claimed property, and reports whether it was killed "
+    "or survived, with a survivor treated as an evidence defect."
 )
 TESTS_JUDGED_RESPONSIBILITY = (
     "Fresh-context test-honesty reviews are recorded for every pending review and "
@@ -64,9 +64,9 @@ the throwaway copy rather than the task working tree or another installed copy.
 This guard exists because a copied source tree can still resolve an editable installation back to
 the original checkout, producing a confident but false survivor when the mutated file never ran.
 
-The Sol-only workflow makes two independent fresh-context dispatches of the same model. That
-preserves independence from the author and between review contexts, but it does not provide
-cross-model diversity; each dispatched reviewer chooses its own mutation."""
+The `2119-auto-sol` workflow defaults to independent fresh-context Astra and Sol dispatches.
+Selecting the same model for both slots through overrides preserves independent contexts but
+provides no cross-model diversity. Each dispatched reviewer chooses its own mutation."""
 
 
 # 2119-spec: adversarial-review-mutations

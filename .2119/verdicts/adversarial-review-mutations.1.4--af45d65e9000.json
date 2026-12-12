@@ -1,0 +1,8 @@
+{
+  "reviewId": "adversarial-review-mutations.1.4--af45d65e9000",
+  "requirementId": "adversarial-review-mutations.1.4",
+  "hash": "af45d65e9000",
+  "verdict": "pass",
+  "summary": "The section comparison rejects broad breakage in place of a mutation targeting a specific property on which a review claim depends.",
+  "timestamp": "2026-12-12T15:21:08.683Z"
+}

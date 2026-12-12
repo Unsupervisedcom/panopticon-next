@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-033.3.1--fcf258ea74db",
+  "requirementId": "REQ-033.3.1",
+  "hash": "fcf258ea74db",
+  "verdict": "pass",
+  "summary": "The test requires the instruction to omit simply wrong findings and rejects directives to include all rejected findings.",
+  "timestamp": "2026-12-12T15:20:54.447Z"
+}

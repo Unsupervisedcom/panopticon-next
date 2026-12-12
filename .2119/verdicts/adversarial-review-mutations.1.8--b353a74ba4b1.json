@@ -1,0 +1,8 @@
+{
+  "reviewId": "adversarial-review-mutations.1.8--b353a74ba4b1",
+  "requirementId": "adversarial-review-mutations.1.8",
+  "hash": "b353a74ba4b1",
+  "verdict": "pass",
+  "summary": "The expected section rejects moving checkout verification before the attempt ends or omitting comparison with the pre-review snapshot.",
+  "timestamp": "2026-12-12T15:21:12.841Z"
+}

@@ -1,0 +1,8 @@
+{
+  "reviewId": "adversarial-review-mutations.1.10--1ffda17c19ec",
+  "requirementId": "adversarial-review-mutations.1.10",
+  "hash": "1ffda17c19ec",
+  "verdict": "pass",
+  "summary": "The pre-feature tests-judged description is pinned for all three workflows and any change to it fails the equality assertion.",
+  "timestamp": "2026-12-12T15:21:14.946Z"
+}

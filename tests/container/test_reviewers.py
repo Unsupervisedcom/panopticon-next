@@ -78,7 +78,7 @@ def test_workflows_define_two_opaque_reviewer_pairs_and_sol_variant_uses_same_re
             ReviewerConfig("codex", "gpt-5.6-sol"),
         ),
         "2119-auto-sol": (
-            ReviewerConfig("codex", "gpt-6.1-sol"),
+            ReviewerConfig("codex", "gpt-6.2-astra"),
             ReviewerConfig("codex", "gpt-5.6-sol"),
         ),
     }

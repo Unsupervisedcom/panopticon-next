@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-028.4.1--47b4ba14fb50",
+  "requirementId": "REQ-028.4.1",
+  "hash": "47b4ba14fb50",
+  "verdict": "pass",
+  "summary": "Comparing every SPECIFYING responsibility key and description rejects a second artifact obligation or removal of the human-review publication obligation in any variant.",
+  "timestamp": "2026-12-12T15:20:42.129Z"
+}

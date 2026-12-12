@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-028.11.1--0fc5e420f7c0",
+  "requirementId": "REQ-028.11.1",
+  "hash": "0fc5e420f7c0",
+  "verdict": "pass",
+  "summary": "The delivered text must describe durable review documents with non-exhaustive examples and direct GitHub URLs to the external field opened by p; reversing either key fails.",
+  "timestamp": "2026-12-12T15:20:50.358Z"
+}

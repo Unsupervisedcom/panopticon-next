@@ -1,0 +1,8 @@
+{
+  "reviewId": "adversarial-review-mutations.1.7--284c8e78bd57",
+  "requirementId": "adversarial-review-mutations.1.7",
+  "hash": "284c8e78bd57",
+  "verdict": "pass",
+  "summary": "The independent wording rejects dismissing a surviving mutation because the currently reviewed implementation is correct.",
+  "timestamp": "2026-12-12T15:21:11.792Z"
+}

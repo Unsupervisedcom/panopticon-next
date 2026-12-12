@@ -1,0 +1,8 @@
+{
+  "reviewId": "adversarial-review-mutations.1.2--6a0c810b4d4f",
+  "requirementId": "adversarial-review-mutations.1.2",
+  "hash": "6a0c810b4d4f",
+  "verdict": "pass",
+  "summary": "The exact legacy responsibility key and text reject one dispatch, naming a fixed pair instead of configured reviewers, or omitting independent mutation selection and proof.",
+  "timestamp": "2026-12-12T15:21:06.662Z"
+}

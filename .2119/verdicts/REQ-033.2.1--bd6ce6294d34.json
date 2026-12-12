@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-033.2.1--bd6ce6294d34",
+  "requirementId": "REQ-033.2.1",
+  "hash": "bd6ce6294d34",
+  "verdict": "pass",
+  "summary": "The independent sentence check rejects removing the one-paragraph rule or omitting the idea, deferral reason, or implementation context for a genuinely good deferred or rejected finding.",
+  "timestamp": "2026-12-12T15:20:53.410Z"
+}

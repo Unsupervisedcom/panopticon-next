@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-033.10.1--9e772e4f0a33",
+  "requirementId": "REQ-033.10.1",
+  "hash": "9e772e4f0a33",
+  "verdict": "pass",
+  "summary": "The exact obligation description rejects requiring at least one filing or omitting that weighing all suggestions can legally yield zero issues.",
+  "timestamp": "2026-12-12T15:21:01.579Z"
+}

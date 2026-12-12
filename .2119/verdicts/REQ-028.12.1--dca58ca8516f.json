@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-028.12.1--dca58ca8516f",
+  "requirementId": "REQ-028.12.1",
+  "hash": "dca58ca8516f",
+  "verdict": "pass",
+  "summary": "Real command construction, prompt text, and delivered skills reject omitting the Codex isolation flag, allowing checkout edits, or requiring status verification only after the pair.",
+  "timestamp": "2026-12-12T15:20:51.382Z"
+}

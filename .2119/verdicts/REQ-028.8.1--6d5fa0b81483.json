@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-028.8.1--6d5fa0b81483",
+  "requirementId": "REQ-028.8.1",
+  "hash": "6d5fa0b81483",
+  "verdict": "pass",
+  "summary": "Independent per-workflow command and reviewer-list assertions reject changing Sol honesty, changing either Fable/Sol variant, or reverting the Astra/Sol variant.",
+  "timestamp": "2026-12-12T15:20:46.254Z"
+}

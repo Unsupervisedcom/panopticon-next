@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-033.8.1--2e0c2ad7c37f",
+  "requirementId": "REQ-033.8.1",
+  "hash": "2e0c2ad7c37f",
+  "verdict": "pass",
+  "summary": "The merge prefix rejects any instruction to file a suggestion the user explicitly rejected.",
+  "timestamp": "2026-12-12T15:20:59.529Z"
+}

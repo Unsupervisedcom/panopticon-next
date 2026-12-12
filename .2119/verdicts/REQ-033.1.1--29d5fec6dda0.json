@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-033.1.1--29d5fec6dda0",
+  "requirementId": "REQ-033.1.1",
+  "hash": "29d5fec6dda0",
+  "verdict": "pass",
+  "summary": "All three review skills are checked for the precise instruction to end the triage PR comment with the named section; replacing end with include fails.",
+  "timestamp": "2026-12-12T15:20:52.398Z"
+}

@@ -1,0 +1,8 @@
+{
+  "reviewId": "adversarial-review-mutations.2.1--b8670ee95104",
+  "requirementId": "adversarial-review-mutations.2.1",
+  "hash": "b8670ee95104",
+  "verdict": "pass",
+  "summary": "The documentation section is compared independently and rejects asserting that a kill proves the intended assertion failed.",
+  "timestamp": "2026-12-12T15:21:16.962Z"
+}

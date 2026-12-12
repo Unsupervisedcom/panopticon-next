@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-041.3.1--0646ac75837d",
+  "requirementId": "REQ-041.3.1",
+  "hash": "0646ac75837d",
+  "verdict": "pass",
+  "summary": "TaskService returns the checked artifact skill on each workflow, and dropping the system-prompt expectation, production-time publication, MCP call, or REST procedure breaks equality.",
+  "timestamp": "2026-12-12T15:21:03.617Z"
+}
