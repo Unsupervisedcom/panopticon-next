@@ -1,0 +1,8 @@
+{
+  "reviewId": "adversarial-review-mutations.1.9--9b53baeedfa8",
+  "requirementId": "adversarial-review-mutations.1.9",
+  "hash": "9b53baeedfa8",
+  "verdict": "pass",
+  "summary": "The section comparison rejects optional zero-mutation dispatches, author-chosen changes, mandatory framework adoption, or exhaustive mutation runs.",
+  "timestamp": "2026-12-12T15:21:13.915Z"
+}

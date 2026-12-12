@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-041.4.1--2f0cf1e937c0",
+  "requirementId": "REQ-041.4.1",
+  "hash": "2f0cf1e937c0",
+  "verdict": "pass",
+  "summary": "The full delivered text rejects a swapped a or p binding, loss of the PR-complement guidance, or putting GitHub links into the artifact list.",
+  "timestamp": "2026-12-12T15:21:04.624Z"
+}

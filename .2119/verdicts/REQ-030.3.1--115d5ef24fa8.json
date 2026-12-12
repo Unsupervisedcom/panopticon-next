@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-030.3.1--115d5ef24fa8",
+  "requirementId": "REQ-030.3.1",
+  "hash": "115d5ef24fa8",
+  "verdict": "pass",
+  "summary": "Creation paths must use the shared defaults before new-session, and real fresh and already-running servers reject missing or late mouse, history, and clipboard setup.",
+  "timestamp": "2026-12-12T15:58:49.980Z"
+}

@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-028.7.1--1b62c7669918",
+  "requirementId": "REQ-028.7.1",
+  "hash": "1b62c7669918",
+  "verdict": "pass",
+  "summary": "Against an absent external directory the registry lookup fails if any of the three identifiers is missing or points at a different built-in class.",
+  "timestamp": "2026-12-12T15:20:45.218Z"
+}

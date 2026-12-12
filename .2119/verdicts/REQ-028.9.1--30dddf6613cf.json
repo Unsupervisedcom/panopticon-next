@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-028.9.1--30dddf6613cf",
+  "requirementId": "REQ-028.9.1",
+  "hash": "30dddf6613cf",
+  "verdict": "pass",
+  "summary": "The discovery fixture introduces each built-in name from a real external file and rejects success or an error missing the source path and removal instruction.",
+  "timestamp": "2026-12-12T15:20:48.295Z"
+}

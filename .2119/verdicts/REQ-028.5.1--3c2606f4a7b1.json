@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-028.5.1--3c2606f4a7b1",
+  "requirementId": "REQ-028.5.1",
+  "hash": "3c2606f4a7b1",
+  "verdict": "pass",
+  "summary": "A throwaway mutation dropping publication from the delivered spec skill failed; the same test requires the delivered review skill to publish both outputs and triage.",
+  "timestamp": "2026-12-12T15:20:43.158Z"
+}

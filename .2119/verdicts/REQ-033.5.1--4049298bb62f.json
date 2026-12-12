@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-033.5.1--4049298bb62f",
+  "requirementId": "REQ-033.5.1",
+  "hash": "4049298bb62f",
+  "verdict": "pass",
+  "summary": "The exact MERGING responsibility list fails if deferred-issues-filed is omitted or appears after pr-merged in any built-in.",
+  "timestamp": "2026-12-12T15:20:56.481Z"
+}

@@ -42,12 +42,11 @@ REVIEWS_RECORDED = Responsibility(
 REVIEWS_RECORDED_SOL = Responsibility(
     key="reviews-recorded-sol",
     description=(
-        "Two independently dispatched fresh-context Sol reviewer attempts are machine-verified "
-        "against the final diff and posted as evidence-bearing PR comments. The shared model "
-        "provides no cross-model diversity; each reviewer independently chooses every mutation "
-        "it attempts, attempts at least one targeted mutation of a specific claimed property, "
-        "and reports whether it was killed or survived, with a survivor treated as an evidence "
-        "defect."
+        "Two independently dispatched fresh-context configured reviewer attempts are "
+        "machine-verified against the final diff and posted as evidence-bearing PR comments; "
+        "each reviewer independently chooses every mutation it attempts, attempts at least one "
+        "targeted mutation of a specific claimed property, and reports whether it was killed "
+        "or survived, with a survivor treated as an evidence defect."
     ),
 )
 FINDINGS_TRIAGED = Responsibility(
@@ -359,7 +358,7 @@ class _Spec2119Workflow(GithubForgeWorkflow):
             )
         return Skill(
             "dual-review-sol",
-            "Stage 4: verified configurable dual review with Sol defaults, triage, fix.",
+            "Stage 4: verified configurable dual review with Astra and Sol defaults, triage, fix.",
             f"Workflow reviewer defaults: `{defaults}`.\n\n{_VERIFIED_REVIEW_INSTRUCTIONS}",
         )
 
@@ -454,17 +453,20 @@ class Spec2119Auto(_Spec2119Workflow):
 
 
 class Spec2119AutoSol(_Spec2119Workflow):
-    """Automatic 2119 lifecycle using Sol for both review layers."""
+    """Automatic 2119 lifecycle with Opus development and Astra-led final review."""
 
     name: ClassVar[str] = "2119-auto-sol"
     opt_in: ClassVar[bool] = True
+    default_harness: ClassVar[str] = "claude"
+    default_model: ClassVar[str] = "claude-opus-5-5"
     fable_reviews: ClassVar[bool] = False
     reviewers: ClassVar[tuple[ReviewerConfig, ReviewerConfig]] = (
-        ReviewerConfig("codex", "gpt-5.6-sol"),
+        ReviewerConfig("codex", "gpt-6.2-astra"),
         ReviewerConfig("codex", "gpt-5.6-sol"),
     )
     when_to_use: ClassVar[str] = (
-        "Spec-driven 2119 lifecycle with automatic specification and Sol-only reviews."
+        "Spec-driven 2119 lifecycle with Claude Opus 5.5 development and Codex Astra 6.2 / Sol reviews; "
+        "requires Claude and Codex credentials."
     )
 
     class Specifying(_Specifying):

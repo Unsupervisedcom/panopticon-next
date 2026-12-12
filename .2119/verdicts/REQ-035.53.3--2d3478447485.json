@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-035.53.3--2d3478447485",
+  "requirementId": "REQ-035.53.3",
+  "hash": "2d3478447485",
+  "verdict": "pass",
+  "summary": "With the daemon watcher suppressed, deleting foreground unlink left the snapshot present and failed the session-loss regression.",
+  "timestamp": "2026-12-12T15:58:58.204Z"
+}

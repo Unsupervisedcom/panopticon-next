@@ -15,17 +15,17 @@ defect in the evidence even when the implementation is correct. A killed mutant 
 but does not certify the evidence: an unrelated assertion can kill the mutant without testing the
 intended reason.
 
-The Sol-only workflow still makes two independent fresh-context dispatches. They share a model,
-so this provides independence from the author and between review contexts, but not cross-model
-diversity. Each dispatched reviewer chooses and executes its own falsification attempt; the author
-does not supply the mutation.
+The `2119-auto-sol` workflow makes two independent fresh-context dispatches, defaulting to
+Astra and Sol. Overrides can select the same model for both slots; that preserves independent
+review contexts but provides no cross-model diversity. Each dispatched reviewer chooses and
+executes its own falsification attempt; the author does not supply the mutation.
 
 ## Requirements
 
 ### 1: Workflow review contract
 
 1. The `reviews-recorded` responsibility description MUST state that both configured reviewer dispatches are machine-verified against the final diff, posted as evidence-bearing PR comments, and accompanied by each reviewer choosing every mutation it attempts and attempting at least one targeted mutation.
-2. The `reviews-recorded-sol` responsibility description MUST state that two independently dispatched fresh-context Sol reviewer attempts are machine-verified against the final diff, posted as evidence-bearing PR comments, and accompanied by each reviewer choosing every mutation it attempts and attempting at least one targeted mutation without claiming cross-model diversity.
+2. The `reviews-recorded-sol` responsibility description MUST state that two independently dispatched fresh-context configured reviewer attempts are machine-verified against the final diff, posted as evidence-bearing PR comments, and accompanied by each reviewer choosing every mutation it attempts and attempting at least one targeted mutation.
 3. The adversarial-review instructions' `Targeted mutation evidence` section MUST require the dispatched reviewer rather than the author to choose each mutation.
 4. The adversarial-review instructions' `Targeted mutation evidence` section MUST require each mutation to break a specific property on which a review claim depends.
 5. The adversarial-review instructions' `Targeted mutation evidence` section MUST permit mutation writes only in a throwaway copy outside the working tree.
@@ -47,7 +47,7 @@ mutation evidence` section with an explicit killed-or-survived outcome.
 ### 2: Limits and reviewer independence
 
 1. Workflow documentation's `Targeted mutation review` section MUST state that killing a mutation shows only that an affected test can fail under the change and does not prove that the test failed for the intended reason.
-2. Workflow documentation's `Targeted mutation review` section MUST explain that the Sol-only workflow uses two independent fresh-context dispatches of the same model, preserving independence from the author while providing no cross-model diversity.
+2. Workflow documentation's `Targeted mutation review` section MUST explain that `2119-auto-sol` defaults to independent fresh-context Astra and Sol dispatches, and that selecting the same model through overrides preserves independent contexts but provides no cross-model diversity.
 
 ## Non-goals
 

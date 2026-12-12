@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-028.3.1--e8438a8e89d9",
+  "requirementId": "REQ-028.3.1",
+  "hash": "e8438a8e89d9",
+  "verdict": "pass",
+  "summary": "The delivered skill text comparison rejects changing the dashboard key or omitting specification, review, triage, or gate-report examples.",
+  "timestamp": "2026-12-12T15:20:41.068Z"
+}

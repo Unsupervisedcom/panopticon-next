@@ -263,3 +263,13 @@ is intended for clients such as a phone dashboard and cannot mutate control-plan
 3. Disabled integrated startup MUST leave the bootstrap pathname unchanged.
 4. In disabled mode, integrated startup without a nonempty `PANOPTICON_HOST` override MUST bind the
    task service to loopback.
+
+### REQ-035.53: Shell credential cleanup ownership
+
+1. An authenticated shell spawn MUST wait for its detached cleanup owner to be ready (or for
+   normal completion to remove the snapshot) before reporting successful startup, so immediate
+   external tmux session teardown cannot strand its snapshot.
+2. Authenticated shell startup MUST bound the cleanup-readiness wait and, on startup failure,
+   stop the exact session and remove its snapshot, spilled script, and private readiness files.
+3. The liveness helper MUST remove the snapshot when its foreground loop observes session loss,
+   even if its daemon watcher has not executed.

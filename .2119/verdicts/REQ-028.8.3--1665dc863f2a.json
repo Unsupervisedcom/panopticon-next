@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-028.8.3--1665dc863f2a",
+  "requirementId": "REQ-028.8.3",
+  "hash": "1665dc863f2a",
+  "verdict": "pass",
+  "summary": "Reverting the first reviewer to gpt-6.1-sol caused both a tuple failure at slot zero and a rendered skill failure; independent resolver tests pin per-slot overrides.",
+  "timestamp": "2026-12-12T15:20:47.272Z"
+}

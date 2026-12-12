@@ -41,5 +41,5 @@ def test_permanent_auth_rejection_stops_and_removes_snapshot(
         )
     )
     # 2119: REQ-035.48
-    assert commands == [["tmux", "-L", "panopticon", "kill-session", "-t", "panopticon-t"]]
+    assert commands == [["tmux", "-L", "panopticon", "kill-session", "-t", "=panopticon-t"]]
     assert not snapshot.exists()

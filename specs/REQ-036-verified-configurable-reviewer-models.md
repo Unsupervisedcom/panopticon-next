@@ -28,7 +28,7 @@ failed dispatch, never permission to trust the requested model or the reviewer's
 1. Reviewer resolution MUST return two ordered atomic harness/model pairs by independently
    applying `PANOPTICON_2119_REVIEWER_1` and `PANOPTICON_2119_REVIEWER_2` `<harness>:<model>` repo
    env-file overrides to a built-in workflow's two defaults, splitting only on the first colon,
-   preserving the model substring verbatim, retaining two Codex/Sol defaults for
+   preserving the model substring verbatim, retaining Codex/Astra and Codex/Sol defaults for
    `2119-auto-sol`, and rejecting a missing harness, missing model, unsupported harness, or
    malformed pair before invoking a reviewer command.
 
@@ -76,8 +76,8 @@ failed dispatch, never permission to trust the requested model or the reviewer's
 - This change does not claim that Codex's current rollout field is a documented public output
   contract. A future Codex CLI that emits responding-model identity directly should replace the
   rollout correlation, subject to the same exact-match and evidence requirements.
-- The Sol-only workflow remains a deliberate same-model variant; configuration complements it
-  rather than removing the convenient workflow choice.
+- The `2119-auto-sol` workflow defaults to Astra plus Sol; configuration may select different
+  reviewers independently while retaining the existing workflow identifier.
 - All dispatch plumbing remains in the task container. The existing repository-wide determinism
   invariant already forbids control-plane LLM calls; this feature does not create a second model
   execution surface.

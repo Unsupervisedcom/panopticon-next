@@ -77,12 +77,11 @@ EXPECTED_DEFERRED_ISSUES_FILED_RESPONSIBILITY = (
 EXPECTED_SOL_REVIEWING_RESPONSIBILITIES = (
     (
         "reviews-recorded-sol",
-        "Two independently dispatched fresh-context Sol reviewer attempts are machine-verified "
-        "against the final diff and posted as evidence-bearing PR comments. The shared model "
-        "provides no cross-model diversity; each reviewer independently chooses every mutation "
-        "it attempts, attempts at least one targeted mutation of a specific claimed property, "
-        "and reports whether it was killed or survived, with a survivor treated as an evidence "
-        "defect.",
+        "Two independently dispatched fresh-context configured reviewer attempts are "
+        "machine-verified against the final diff and posted as evidence-bearing PR comments; "
+        "each reviewer independently chooses every mutation it attempts, attempts at least one "
+        "targeted mutation of a specific claimed property, and reports whether it was killed "
+        "or survived, with a survivor treated as an evidence defect.",
     ),
     (
         "findings-triaged",
@@ -102,8 +101,8 @@ EXPECTED_FABLE_SOL_REVIEW_INSTRUCTIONS = (
     "Workflow reviewer defaults: `claude:claude-fable-5, codex:gpt-5.6-sol`.\n\n"
     + _VERIFIED_REVIEW_INSTRUCTIONS
 )
-EXPECTED_SOL_ONLY_REVIEW_INSTRUCTIONS = (
-    "Workflow reviewer defaults: `codex:gpt-5.6-sol, codex:gpt-5.6-sol`.\n\n"
+EXPECTED_ASTRA_SOL_REVIEW_INSTRUCTIONS = (
+    "Workflow reviewer defaults: `codex:gpt-6.2-astra, codex:gpt-5.6-sol`.\n\n"
     + _VERIFIED_REVIEW_INSTRUCTIONS
 )
 EXPECTED_DEFERRED_ISSUES_MERGE_INSTRUCTIONS = """## Before merging: file deferred-work issues
@@ -324,7 +323,7 @@ def test_2119_skills_publish_spec_and_review_material() -> None:
         expected_review = (
             EXPECTED_FABLE_SOL_REVIEW_INSTRUCTIONS
             if type(workflow).fable_reviews
-            else EXPECTED_SOL_ONLY_REVIEW_INSTRUCTIONS
+            else EXPECTED_ASTRA_SOL_REVIEW_INSTRUCTIONS
         )
 
         assert spec_instructions == EXPECTED_SOL_SPEC_INSTRUCTIONS
@@ -380,7 +379,7 @@ def test_discovers_all_three_builtin_2119_workflows() -> None:
     }
 
 
-def test_auto_sol_uses_sol_for_both_review_layers() -> None:
+def test_auto_sol_uses_sol_honesty_and_astra_sol_final_review() -> None:
     # 2119: REQ-028.8.1
     # 2119: REQ-028.12.1
     registry = discover_workflows(_home_workflows=Path("/nonexistent"))
@@ -398,7 +397,7 @@ def test_auto_sol_uses_sol_for_both_review_layers() -> None:
 
     assert type(auto_sol).fable_reviews is False
     assert auto_sol_spec == EXPECTED_SOL_SPEC_INSTRUCTIONS.lower()
-    assert auto_sol_review.instructions == EXPECTED_SOL_ONLY_REVIEW_INSTRUCTIONS
+    assert auto_sol_review.instructions == EXPECTED_ASTRA_SOL_REVIEW_INSTRUCTIONS
     assert [skill.name for skill in auto_sol.skills() if "review" in skill.name] == [
         "dual-review-sol"
     ]
@@ -431,7 +430,7 @@ def test_codex_reviewers_use_container_isolation_and_verify_clean_tree() -> None
         expected_review = (
             ("dual-review", EXPECTED_FABLE_SOL_REVIEW_INSTRUCTIONS)
             if type(workflow).fable_reviews
-            else ("dual-review-sol", EXPECTED_SOL_ONLY_REVIEW_INSTRUCTIONS)
+            else ("dual-review-sol", EXPECTED_ASTRA_SOL_REVIEW_INSTRUCTIONS)
         )
         skills = workflow.skills()
         assert [skill.name for skill in skills] == [

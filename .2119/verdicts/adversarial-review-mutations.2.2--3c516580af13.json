@@ -1,0 +1,8 @@
+{
+  "reviewId": "adversarial-review-mutations.2.2--3c516580af13",
+  "requirementId": "adversarial-review-mutations.2.2",
+  "hash": "3c516580af13",
+  "verdict": "pass",
+  "summary": "The docs comparison rejects reverting to same-model defaults or claiming cross-model diversity when overrides select the same model twice.",
+  "timestamp": "2026-12-12T15:21:17.998Z"
+}

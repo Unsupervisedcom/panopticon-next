@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-033.7.1--c775e4790a1e",
+  "requirementId": "REQ-033.7.1",
+  "hash": "c775e4790a1e",
+  "verdict": "pass",
+  "summary": "The merge prefix requires gh issue create for endorsed and unopposed suggestions with edits incorporated; requiring explicit endorsement alone fails.",
+  "timestamp": "2026-12-12T15:20:58.524Z"
+}

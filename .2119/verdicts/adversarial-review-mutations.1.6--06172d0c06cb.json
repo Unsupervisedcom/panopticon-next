@@ -1,0 +1,8 @@
+{
+  "reviewId": "adversarial-review-mutations.1.6--06172d0c06cb",
+  "requirementId": "adversarial-review-mutations.1.6",
+  "hash": "06172d0c06cb",
+  "verdict": "pass",
+  "summary": "The mutation-section contract rejects substituting an untested prediction for running the affected tests and reporting the property plus failures or survival.",
+  "timestamp": "2026-12-12T15:21:10.748Z"
+}

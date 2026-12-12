@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-028.1.1--d074b3a55155",
+  "requirementId": "REQ-028.1.1",
+  "hash": "d074b3a55155",
+  "verdict": "pass",
+  "summary": "TaskService tests create repeated tasks on all discovered workflows plus custom workflows and reject an omitted core skill, a missing workflow skill, or a name collision.",
+  "timestamp": "2026-12-12T15:20:39.049Z"
+}

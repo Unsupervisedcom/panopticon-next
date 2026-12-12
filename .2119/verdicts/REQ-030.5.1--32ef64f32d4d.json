@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-030.5.1--32ef64f32d4d",
+  "requirementId": "REQ-030.5.1",
+  "hash": "32ef64f32d4d",
+  "verdict": "pass",
+  "summary": "Expected command sequences for shell and container runners without a dedicated socket reject injecting a defaults file, source-file operation, or tmux options.",
+  "timestamp": "2026-12-12T15:58:52.608Z"
+}

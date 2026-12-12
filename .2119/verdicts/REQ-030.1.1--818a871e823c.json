@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-030.1.1--818a871e823c",
+  "requirementId": "REQ-030.1.1",
+  "hash": "818a871e823c",
+  "verdict": "pass",
+  "summary": "Fresh and preconfigured real tmux servers must show mouse on, including the new session inheriting it; a disabled mouse setting fails.",
+  "timestamp": "2026-12-12T15:58:48.717Z"
+}

@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-030.3.2--a830fae4c497",
+  "requirementId": "REQ-030.3.2",
+  "hash": "a830fae4c497",
+  "verdict": "pass",
+  "summary": "First-touch argument assertions and real per-pane history inspection reject applying history-limit after the pane was created.",
+  "timestamp": "2026-12-12T15:58:51.333Z"
+}

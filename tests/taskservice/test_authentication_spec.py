@@ -1706,9 +1706,11 @@ def test_runner_injects_write_token_into_docker_and_shell_tasks_without_command_
         "http://service",
         run=shell_recorder,
     ).spawn("t2", script="sleep 0.1; panopticon_advance", env_file=None)
-    command = shell_recorder.calls[-1][-1]
-    assert WRITE_TOKEN not in command
-    assert READ_TOKEN not in command
+    launch = next(call for call in shell_recorder.calls if "new-session" in call)
+    command = launch[-1]
+    for call in shell_recorder.calls:
+        assert WRITE_TOKEN not in " ".join(call)
+        assert READ_TOKEN not in " ".join(call)
     assert "PANOPTICON_SERVICE_AUTH_FILE" in command
     assert "Authorization: Bearer" in command
     assert "r1.env" not in command

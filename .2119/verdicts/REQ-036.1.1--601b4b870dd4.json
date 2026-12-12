@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-036.1.1--601b4b870dd4",
+  "requirementId": "REQ-036.1.1",
+  "hash": "601b4b870dd4",
+  "verdict": "pass",
+  "summary": "Ordered default and override assertions detect swaps or lost model suffixes, and invalid-pair fixtures assert that dispatch never invokes a reviewer.",
+  "timestamp": "2026-12-12T15:21:02.606Z"
+}

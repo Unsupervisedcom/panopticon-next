@@ -101,7 +101,8 @@ dual review. These do not change the task's interactive harness or `starting_mod
 
 - `2119-human-spec` and `2119-auto-spec` default to
   `claude:claude-fable-5` plus `codex:gpt-5.6-sol`.
-- `2119-auto-sol` retains two `codex:gpt-5.6-sol` defaults.
+- `2119-auto-sol` defaults to `codex:gpt-6.2-astra` plus `codex:gpt-5.6-sol`,
+  with `claude:claude-opus-5-5` as its development pair.
 - A repo env file may independently override those slots with
   `PANOPTICON_2119_REVIEWER_1=<harness>:<model>` and
   `PANOPTICON_2119_REVIEWER_2=<harness>:<model>`.
@@ -160,6 +161,6 @@ the throwaway copy rather than the task working tree or another installed copy.
 This guard exists because a copied source tree can still resolve an editable installation back to
 the original checkout, producing a confident but false survivor when the mutated file never ran.
 
-The Sol-only workflow makes two independent fresh-context dispatches of the same model. That
-preserves independence from the author and between review contexts, but it does not provide
-cross-model diversity; each dispatched reviewer chooses its own mutation.
+The `2119-auto-sol` workflow defaults to independent fresh-context Astra and Sol dispatches.
+Selecting the same model for both slots through overrides preserves independent contexts but
+provides no cross-model diversity. Each dispatched reviewer chooses its own mutation.

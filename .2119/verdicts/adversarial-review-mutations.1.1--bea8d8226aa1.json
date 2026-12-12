@@ -1,0 +1,8 @@
+{
+  "reviewId": "adversarial-review-mutations.1.1--bea8d8226aa1",
+  "requirementId": "adversarial-review-mutations.1.1",
+  "hash": "bea8d8226aa1",
+  "verdict": "pass",
+  "summary": "Both non-legacy REVIEWING responsibilities are checked against independent text requiring both dispatches, final-diff verification, PR evidence, and reviewer-selected mutations per dispatch.",
+  "timestamp": "2026-12-12T15:21:05.629Z"
+}

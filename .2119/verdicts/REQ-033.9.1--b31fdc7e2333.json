@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-033.9.1--b31fdc7e2333",
+  "requirementId": "REQ-033.9.1",
+  "hash": "b31fdc7e2333",
+  "verdict": "pass",
+  "summary": "The independent prefix requires an idea title and body containing the PR link, source review comment, deferral reason, and implementation context; removing any field fails.",
+  "timestamp": "2026-12-12T15:21:00.536Z"
+}

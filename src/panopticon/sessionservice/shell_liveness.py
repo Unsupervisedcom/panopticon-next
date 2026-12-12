@@ -19,12 +19,12 @@ from panopticon.client import TaskServiceClient
 
 
 def _session_exists(socket: str, session: str) -> bool:
-    command = ["tmux", *(["-L", socket] if socket else []), "has-session", "-t", session]
+    command = ["tmux", *(["-L", socket] if socket else []), "has-session", "-t", f"={session}"]
     return subprocess.run(command, capture_output=True, check=False).returncode == 0
 
 
 def _kill_session(socket: str, session: str) -> None:
-    command = ["tmux", *(["-L", socket] if socket else []), "kill-session", "-t", session]
+    command = ["tmux", *(["-L", socket] if socket else []), "kill-session", "-t", f"={session}"]
     subprocess.run(command, capture_output=True, check=False)
 
 
@@ -41,6 +41,8 @@ def hold_shell_liveness(args: argparse.Namespace) -> None:
     threading.Thread(target=watch_session, daemon=True).start()
     with httpx.Client(base_url=args.service_url, trust_env=False) as http:
         client = TaskServiceClient(http)
+        if ready_file := getattr(args, "ready_file", None):
+            Path(ready_file).touch()
         while _session_exists(args.socket, args.session):
             try:
                 for _ in client.live(
@@ -59,6 +61,9 @@ def hold_shell_liveness(args: argparse.Namespace) -> None:
                 time.sleep(0.25)
             except httpx.HTTPError:
                 time.sleep(0.25)
+    # The foreground loop can observe session loss before the daemon watcher runs.
+    if snapshot is not None:
+        snapshot.unlink(missing_ok=True)
 
 
 def main() -> None:
@@ -69,6 +74,7 @@ def main() -> None:
     parser.add_argument("--socket", default="")
     parser.add_argument("--session", required=True)
     parser.add_argument("--snapshot", default="")
+    parser.add_argument("--ready-file", default="")
     hold_shell_liveness(parser.parse_args())
 
 
