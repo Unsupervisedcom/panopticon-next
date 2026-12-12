@@ -22,6 +22,7 @@ import shlex
 import sys
 import tempfile
 from collections.abc import Callable
+from contextlib import ExitStack
 from pathlib import Path
 
 from panopticon.core.dirs import _secrets_dir, secrets_file_path
@@ -154,18 +155,29 @@ class ShellRunner(Runner):
         )
         auth_path = auth_snapshot
         try:
-            return self._spawn_with_snapshot(
-                task_id=task_id,
-                script=script,
-                session=session,
-                start_dir=start_dir,
-                env_path=env_path,
-                auth_snapshot=auth_snapshot,
-                auth_path=auth_path,
-                git_url=git_url,
-                repo_name=repo_name,
-                progress=progress,
-            )
+            with ExitStack() as stack:
+                ready_dir = (
+                    stack.enter_context(
+                        tempfile.TemporaryDirectory(
+                            prefix="panopticon-shell-ready-", dir=self._script_dir
+                        )
+                    )
+                    if auth_snapshot is not None
+                    else None
+                )
+                return self._spawn_with_snapshot(
+                    task_id=task_id,
+                    script=script,
+                    session=session,
+                    start_dir=start_dir,
+                    env_path=env_path,
+                    auth_snapshot=auth_snapshot,
+                    auth_path=auth_path,
+                    ready_file=Path(ready_dir) / "ready" if ready_dir else None,
+                    git_url=git_url,
+                    repo_name=repo_name,
+                    progress=progress,
+                )
         except BaseException:
             if auth_snapshot is not None:
                 auth_snapshot.unlink(missing_ok=True)
@@ -182,6 +194,7 @@ class ShellRunner(Runner):
         env_path: str | None,
         auth_snapshot: Path | None,
         auth_path: Path | None,
+        ready_file: Path | None,
         git_url: str | None,
         repo_name: str | None,
         progress: Callable[[LifecyclePhase], None] | None,
@@ -219,6 +232,7 @@ class ShellRunner(Runner):
                 session,
                 "--snapshot",
                 str(auth_snapshot) if auth_snapshot is not None else "",
+                *(["--ready-file", str(ready_file)] if ready_file is not None else []),
             ]
         )
         lines = []
@@ -299,7 +313,7 @@ class ShellRunner(Runner):
             command = f"trap 'rm -f {quoted_script}' EXIT; sh {quoted_script}"
         # Clear any stale session first so a respawn is idempotent (no-op when none exists).
         self._run(
-            self._tmux(*defaults_argv(self._tmux_socket), "kill-session", "-t", session),
+            self._tmux(*defaults_argv(self._tmux_socket), "kill-session", "-t", f"={session}"),
             check=False,
         )
         _report(LifecyclePhase.STARTING)
@@ -317,7 +331,36 @@ class ShellRunner(Runner):
                 command,
             )
         )
-        _report(LifecyclePhase.AWAITING)
+        try:
+            if ready_file is not None and auth_snapshot is not None:
+                # tmux can return before the pane has even started. The detached helper must own
+                # cleanup before callers may immediately tear down an authenticated session.
+                # The private marker directory prevents another user from spoofing readiness.
+                wait = "\n".join(
+                    [
+                        "attempts=0",
+                        f"while [ ! -f {shlex.quote(str(ready_file))} ]; do",
+                        f"[ -e {shlex.quote(str(auth_snapshot))} ] || exit 0",
+                        f"if ! {shlex.join(self._tmux('has-session', '-t', f'={session}'))} "
+                        ">/dev/null 2>&1; then",
+                        f"[ -e {shlex.quote(str(auth_snapshot))} ] || exit 0",
+                        "echo 'shell session exited before credential cleanup was ready' >&2",
+                        "exit 1",
+                        "fi",
+                        'if [ "$attempts" -ge 100 ]; then',
+                        "echo 'timed out waiting for shell credential cleanup readiness' >&2",
+                        "exit 1",
+                        "fi",
+                        "sleep 0.1",
+                        "attempts=$((attempts + 1))",
+                        "done",
+                    ]
+                )
+                self._run(["sh", "-c", wait])
+            _report(LifecyclePhase.AWAITING)
+        except BaseException:
+            self._run(self._tmux("kill-session", "-t", f"={session}"), check=False)
+            raise
         return session
 
     def is_running(self, task_id: str) -> bool:
@@ -336,5 +379,5 @@ class ShellRunner(Runner):
 
     def stop(self, session_id: str) -> None:
         # Idempotent: tolerate an already-gone session.
-        self._run(self._tmux("kill-session", "-t", session_id), check=False)
+        self._run(self._tmux("kill-session", "-t", f"={session_id}"), check=False)
         self._remove_auth_snapshots(session_id.removeprefix("panopticon-"))

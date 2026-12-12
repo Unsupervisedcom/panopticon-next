@@ -55,7 +55,7 @@ def test_spawn_kills_stale_session_then_starts_the_script_in_the_task_dir() -> N
     # a stale session of the same name is cleared first (idempotent restart)
     assert kill[:3] == ["tmux", "-L", "panopticon"]
     assert kill[3] == "-f"
-    assert kill[-3:] == ["kill-session", "-t", "panopticon-t1"]
+    assert kill[-3:] == ["kill-session", "-t", "=panopticon-t1"]
     assert new_session[:3] == ["tmux", "-L", "panopticon"]
     tail = new_session[new_session.index("new-session") :]
     assert tail[:4] == ["new-session", "-d", "-s", "panopticon-t1"]
@@ -253,7 +253,7 @@ def test_has_session_and_is_running_match_the_session_list() -> None:
 def test_stop_kills_the_session() -> None:
     rec = _Recorder()
     ShellRunner("http://svc:8000", run=rec).stop("panopticon-t1")
-    assert rec.calls == [["tmux", "-L", "panopticon", "kill-session", "-t", "panopticon-t1"]]
+    assert rec.calls == [["tmux", "-L", "panopticon", "kill-session", "-t", "=panopticon-t1"]]
 
 
 def test_spawn_and_stop_remove_stranded_auth_snapshots(tmp_path: Path) -> None:
@@ -313,7 +313,7 @@ def test_spawn_applies_no_shipped_defaults_without_a_dedicated_socket() -> None:
         "c6d48ef6bfb5b7a43065837ef79d6bd107d979bf0bce160aca2f0428bb3da619"
     )
     assert tmux_calls == [
-        ["tmux", "kill-session", "-t", "panopticon-t1"],
+        ["tmux", "kill-session", "-t", "=panopticon-t1"],
         [
             "tmux",
             "new-session",

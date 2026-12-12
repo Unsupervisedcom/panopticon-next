@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-035.48.1--5c7c7daa9d20",
+  "requirementId": "REQ-035.48.1",
+  "hash": "5c7c7daa9d20",
+  "verdict": "pass",
+  "summary": "The helper receives real HTTP status exceptions for both rejection codes and must remove the file and request exactly one kill of the exact-name target on its own socket.",
+  "timestamp": "2026-12-12T15:58:54.021Z"
+}
