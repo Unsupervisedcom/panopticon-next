@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.2.16](https://github.com/Unsupervisedcom/panopticon-next/compare/v0.2.15...v0.2.16) (2026-12-12)
+
+
+### Features
+
+* default to Opus 5.5 and Astra 6.2 with safe runtime startup ([fe212e1](https://github.com/Unsupervisedcom/panopticon-next/commit/fe212e1f04f8e2c27877b52520b8babfd2bc2dcc))
+
+
+### Bug Fixes
+
+* **spawner:** resolve repository hooks from the configured directory ([#31](https://github.com/Unsupervisedcom/panopticon-next/issues/31)) ([1e205cd](https://github.com/Unsupervisedcom/panopticon-next/commit/1e205cd2bc43adc6af69c510e2a9b6a7f5134b8f))
+* **workflows:** distinguish merge waits from repair recovery ([#30](https://github.com/Unsupervisedcom/panopticon-next/issues/30)) ([10619df](https://github.com/Unsupervisedcom/panopticon-next/commit/10619df853e75a505948a21b00ab2e0f532f341d))
+
+
+### Documentation
+
+* align runtime architecture and document 2119 workflows ([#32](https://github.com/Unsupervisedcom/panopticon-next/issues/32)) ([4f5b13d](https://github.com/Unsupervisedcom/panopticon-next/commit/4f5b13d34e03da76905b64bf4674b21a73e23c37))
+
 ## [0.2.15](https://github.com/Unsupervisedcom/panopticon-next/compare/v0.2.14...v0.2.15) (2026-09-16)
 
 
