@@ -1,0 +1,8 @@
+{
+  "reviewId": "REQ-035.18.1--21741db28e6d",
+  "requirementId": "REQ-035.18.1",
+  "hash": "21741db28e6d",
+  "verdict": "pass",
+  "summary": "Adding a synthetic read token to an extra recorded command failed the new assertion; the real pane command still drives the scoped-snapshot and curl checks, alongside response, serialization, log, database, and artifact coverage.",
+  "timestamp": "2026-12-12T16:15:36.150Z"
+}
